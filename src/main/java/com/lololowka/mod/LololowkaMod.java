@@ -39,6 +39,7 @@ public class LololowkaMod {
                 e.put(ModEntities.PERSIK.get(), PersikEntity.createAttributes().build()));
 
         NeoForge.EVENT_BUS.addListener(ModEvents::onEntityJoin);
+        NeoForge.EVENT_BUS.addListener(ModEvents::onEntityTick);
         NeoForge.EVENT_BUS.addListener(ModEvents::onDeath);
         NeoForge.EVENT_BUS.addListener(ModEvents::onLogin);
         NeoForge.EVENT_BUS.addListener(ModEvents::onRespawn);

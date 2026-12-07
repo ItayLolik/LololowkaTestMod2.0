@@ -1,44 +1,47 @@
 package com.lololowka.mod;
 
-import net.minecraft.ChatFormatting;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.scores.PlayerTeam;
-import net.minecraft.world.scores.Scoreboard;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 public class ModEvents {
     public static final String PM_TAG = "lololowka_pm";
     public static final String TEAM = "lololowka_pm";
-    /** Chance that a freshly spawned mob carries PM (and glows gold). */
+    /** Chance that a freshly spawned mob carries PM (shown by a few small sparkles, no glow outline). */
     public static final float GLOW_CHANCE = 0.20f;
 
     public static void onEntityJoin(EntityJoinLevelEvent e) {
         if (!(e.getLevel() instanceof ServerLevel level)) return;
-        if (e.loadedFromDisk()) return;
         if (!(e.getEntity() instanceof Mob mob)) return;
+        // Clean up the old see-through glow on mobs saved by earlier versions.
+        if (e.loadedFromDisk()) {
+            if (mob.getPersistentData().contains(PM_TAG) && mob.hasGlowingTag()) mob.setGlowingTag(false);
+            return;
+        }
         if (mob instanceof PersikEntity || mob instanceof TamableAnimal) return;
         if (mob.getPersistentData().contains(PM_TAG)) return;
         if (level.random.nextFloat() >= GLOW_CHANCE) return;
 
         int amount = Mth.clamp((int) (mob.getMaxHealth() / 4f), 1, 25) + level.random.nextInt(3);
         mob.getPersistentData().putInt(PM_TAG, amount);
-        mob.setGlowingTag(true);
+    }
 
-        Scoreboard sb = level.getScoreboard();
-        PlayerTeam team = sb.getPlayerTeam(TEAM);
-        if (team == null) {
-            team = sb.addPlayerTeam(TEAM);
-            team.setColor(ChatFormatting.GOLD);
-        }
-        if (sb.getPlayersTeam(mob.getScoreboardName()) == null) {
-            sb.addPlayerToTeam(mob.getScoreboardName(), team);
-        }
+    /** Tiny sparkle effect on PM mobs. Particles are hidden by walls, unlike the glow outline. */
+    public static void onEntityTick(EntityTickEvent.Post e) {
+        if (!(e.getEntity() instanceof Mob mob)) return;
+        if (!(mob.level() instanceof ServerLevel level)) return;
+        if (level.getGameTime() % 12 != 0) return;
+        if (mob.getPersistentData().getInt(PM_TAG) <= 0 || !mob.isAlive()) return;
+        level.sendParticles(ParticleTypes.WAX_ON,
+                mob.getX(), mob.getY() + mob.getBbHeight() * 0.7, mob.getZ(),
+                1, mob.getBbWidth() * 0.3, mob.getBbHeight() * 0.2, mob.getBbWidth() * 0.3, 0.0);
     }
 
     public static void onDeath(LivingDeathEvent e) {

@@ -8,7 +8,7 @@ modId="lololowka"
 version="1.0.0"
 displayName="Lololowka: Raya Prime"
 authors="You"
-description='''Grind Pervichnaya Materiya (PM) from glowing mobs, spend it in Raya Prime's shop, and fly around with your P.E.R.S.I.K pet.'''
+description='''Grind Pervichnaya Materiya (PM) from sparkling mobs, spend it in Raya Prime's shop, and fly around with your P.E.R.S.I.K pet.'''
 
 [[dependencies.lololowka]]
 modId="neoforge"

@@ -1,7 +1,7 @@
 {
   "itemGroup.lololowka": "Lololowka",
   "item.lololowka.adventurers_sword": "Adventurer's Sword",
-  "item.lololowka.adventurers_sword.desc": "Marks enemies and grants a short burst of speed on hit.",
+  "item.lololowka.adventurers_sword.desc": "Sparkles on hit and grants a short burst of speed.",
   "item.lololowka.persik": "P.E.R.S.I.K (Raya Prime)",
   "item.lololowka.persik.desc": "Right-click: summon your flying P.E.R.S.I.K, or call it back.",
   "entity.lololowka.persik": "P.E.R.S.I.K",
@@ -11,5 +11,7 @@
   "gui.lololowka.shop_title": "Raya Prime - Shop",
   "gui.lololowka.tier_page": "Tier %1$s  |  Page %2$s/%3$s",
   "gui.lololowka.upgrade": "Upgrade to Tier %1$s - %2$s PM",
-  "gui.lololowka.max_tier": "Max tier reached"
+  "gui.lololowka.max_tier": "Max tier reached",
+  "jei.lololowka.persik.info": "Your flying P.E.R.S.I.K pet. Right-click to summon it or call it back. Right-click the pet with an empty hand to open Raya Prime's shop. Also sold in the shop at tier 3.",
+  "jei.lololowka.adventurers_sword.info": "Sparkles on hit and gives a short burst of speed. Craftable, and also sold in Raya Prime's shop at tier 3."
 }
