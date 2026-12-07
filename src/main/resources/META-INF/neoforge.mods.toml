@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+logoFile="logo.png"
+
+[[mods]]
+modId="lololowka"
+version="1.0.0"
+displayName="Lololowka: Raya Prime"
+authors="You"
+description='''Grind Pervichnaya Materiya (PM) from glowing mobs, spend it in Raya Prime's shop, and fly around with your P.E.R.S.I.K pet.'''
+
+[[dependencies.lololowka]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.lololowka]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="BOTH"

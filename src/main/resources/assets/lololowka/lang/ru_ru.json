@@ -1,0 +1,15 @@
+{
+  "itemGroup.lololowka": "Lololowka",
+  "item.lololowka.adventurers_sword": "Меч искателя приключений",
+  "item.lololowka.adventurers_sword.desc": "Подсвечивает врагов и даёт ускорение при ударе.",
+  "item.lololowka.persik": "П.Е.Р.С.И.К (Рая Прайм)",
+  "item.lololowka.persik.desc": "ПКМ: вызвать летающего ПЕРСИКа или позвать его обратно.",
+  "entity.lololowka.persik": "П.Е.Р.С.И.К",
+  "message.lololowka.persik_summoned": "ПЕРСИК на связи.",
+  "message.lololowka.persik_called": "ПЕРСИК снова рядом.",
+  "gui.lololowka.pm_label": "Первичная материя",
+  "gui.lololowka.shop_title": "Магазин Раи Прайм",
+  "gui.lololowka.tier_page": "Уровень %1$s  |  Стр. %2$s/%3$s",
+  "gui.lololowka.upgrade": "Улучшить до уровня %1$s - %2$s ПМ",
+  "gui.lololowka.max_tier": "Максимальный уровень"
+}

@@ -1,0 +1,15 @@
+{
+  "itemGroup.lololowka": "Lololowka",
+  "item.lololowka.adventurers_sword": "Adventurer's Sword",
+  "item.lololowka.adventurers_sword.desc": "Marks enemies and grants a short burst of speed on hit.",
+  "item.lololowka.persik": "P.E.R.S.I.K (Raya Prime)",
+  "item.lololowka.persik.desc": "Right-click: summon your flying P.E.R.S.I.K, or call it back.",
+  "entity.lololowka.persik": "P.E.R.S.I.K",
+  "message.lololowka.persik_summoned": "P.E.R.S.I.K online.",
+  "message.lololowka.persik_called": "P.E.R.S.I.K is back at your side.",
+  "gui.lololowka.pm_label": "Pervichnaya Materiya",
+  "gui.lololowka.shop_title": "Raya Prime - Shop",
+  "gui.lololowka.tier_page": "Tier %1$s  |  Page %2$s/%3$s",
+  "gui.lololowka.upgrade": "Upgrade to Tier %1$s - %2$s PM",
+  "gui.lololowka.max_tier": "Max tier reached"
+}
