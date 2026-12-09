@@ -64,8 +64,9 @@ public class ModEvents {
         if (amount <= 0) return;
 
         // Bonus +1 if the player's P.E.R.S.I.K is nearby.
+        final ServerPlayer killer = player;
         var pets = player.level().getEntitiesOfClass(PersikEntity.class,
-                player.getBoundingBox().inflate(24), p -> p.isOwnedBy(player));
+                killer.getBoundingBox().inflate(24), p -> p.isOwnedBy(killer));
         if (!pets.isEmpty()) amount += 1;
 
         PmManager.add(player, amount);
