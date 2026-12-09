@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "lololowka:upgrade_box_iron"
+  },
+  "base": {
+    "item": "lololowka:adventurers_sword_stone"
+  },
+  "addition": {
+    "item": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "lololowka:adventurers_sword_iron",
+    "count": 1
+  }
+}

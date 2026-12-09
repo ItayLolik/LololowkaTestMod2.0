@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "lololowka:upgrade_box_materiyum"
+  },
+  "base": {
+    "item": "lololowka:adventurers_sword_netherite"
+  },
+  "addition": {
+    "item": "lololowka:materiyum_ingot"
+  },
+  "result": {
+    "id": "lololowka:adventurers_sword_materiyum",
+    "count": 1
+  }
+}

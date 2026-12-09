@@ -16,4 +16,9 @@ public class ModEntities {
             () -> EntityType.Builder.of(PersikEntity::new, MobCategory.CREATURE)
                     .sized(0.6f, 0.6f).eyeHeight(0.4f).clientTrackingRange(10)
                     .build("persik"));
+
+    public static final Supplier<EntityType<SentinelEntity>> SENTINEL = ENTITIES.register("sentinel",
+            () -> EntityType.Builder.of(SentinelEntity::new, MobCategory.MONSTER)
+                    .sized(0.6f, 1.95f).clientTrackingRange(8)
+                    .build("sentinel"));
 }

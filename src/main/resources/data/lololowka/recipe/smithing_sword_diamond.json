@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "lololowka:upgrade_box_diamond"
+  },
+  "base": {
+    "item": "lololowka:adventurers_sword_iron"
+  },
+  "addition": {
+    "item": "minecraft:diamond"
+  },
+  "result": {
+    "id": "lololowka:adventurers_sword_diamond",
+    "count": 1
+  }
+}

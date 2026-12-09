@@ -16,6 +16,8 @@ public class LololowkaClient {
     public LololowkaClient(IEventBus modBus) {
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) ->
                 e.registerEntityRenderer(ModEntities.PERSIK.get(), PersikRenderer::new));
+        modBus.addListener((EntityRenderersEvent.RegisterRenderers e) ->
+                e.registerEntityRenderer(ModEntities.SENTINEL.get(), SentinelRenderer::new));
         modBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions e) ->
                 e.registerLayerDefinition(PersikRenderer.LAYER, PersikModel::createBodyLayer));
         modBus.addListener((RegisterGuiLayersEvent e) ->

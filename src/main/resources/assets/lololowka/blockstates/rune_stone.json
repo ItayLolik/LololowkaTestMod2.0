@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "symbol=0": {
+      "model": "lololowka:block/rune_stone_0"
+    },
+    "symbol=1": {
+      "model": "lololowka:block/rune_stone_1"
+    },
+    "symbol=2": {
+      "model": "lololowka:block/rune_stone_2"
+    },
+    "symbol=3": {
+      "model": "lololowka:block/rune_stone_3"
+    }
+  }
+}

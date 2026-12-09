@@ -4,10 +4,13 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.TamableAnimal;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
@@ -45,10 +48,20 @@ public class ModEvents {
     }
 
     public static void onDeath(LivingDeathEvent e) {
-        if (e.getEntity().level().isClientSide) return;
-        int amount = e.getEntity().getPersistentData().getInt(PM_TAG);
+        LivingEntity dead = e.getEntity();
+        if (dead.level().isClientSide) return;
+
+        // Credit the player who dealt the killing blow OR who last hurt the mob
+        // (so traps, lava, falls and spawner boxes still count when the player hit it).
+        ServerPlayer player = null;
+        if (e.getSource().getEntity() instanceof ServerPlayer sp) player = sp;
+        else if (dead.getKillCredit() instanceof ServerPlayer sp2) player = sp2;
+        if (player == null) return;
+
+        int amount;
+        if (dead instanceof SentinelEntity) amount = 5 + player.getRandom().nextInt(11);   // always 5-15 PM
+        else amount = dead.getPersistentData().getInt(PM_TAG);
         if (amount <= 0) return;
-        if (!(e.getSource().getEntity() instanceof ServerPlayer player)) return;
 
         // Bonus +1 if the player's P.E.R.S.I.K is nearby.
         var pets = player.level().getEntitiesOfClass(PersikEntity.class,
@@ -56,6 +69,15 @@ public class ModEvents {
         if (!pets.isEmpty()) amount += 1;
 
         PmManager.add(player, amount);
+    }
+
+    /** Dashing / blinking with the Adventurer's Sword greatly reduces the next fall damage. */
+    public static void onFall(LivingFallEvent e) {
+        if (!(e.getEntity() instanceof Player p)) return;
+        long t = p.getPersistentData().getLong(AdventurersSwordItem.DASH_TAG);
+        if (t > 0 && p.level().getGameTime() - t < 100) {
+            e.setDamageMultiplier(e.getDamageMultiplier() * 0.3f);
+        }
     }
 
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {

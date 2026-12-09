@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "lololowka:upgrade_box_stone"
+  },
+  "base": {
+    "item": "lololowka:adventurers_sword"
+  },
+  "addition": {
+    "item": "minecraft:cobblestone"
+  },
+  "result": {
+    "id": "lololowka:adventurers_sword_stone",
+    "count": 1
+  }
+}

@@ -41,7 +41,7 @@ public class ShopCatalog {
             e(3, Items.EXPERIENCE_BOTTLE, 4, 100),
             e(3, Items.OBSIDIAN, 4, 60),
             e(3, Items.BLAZE_ROD, 2, 70),
-            new Entry(3, () -> new ItemStack(ModItems.ADVENTURERS_SWORD.get()), 500),
+            new Entry(3, () -> new ItemStack(ModItems.ADVENTURERS_SWORD.get()), 350),
             new Entry(3, () -> new ItemStack(ModItems.PERSIK.get()), 300),
             // Tier 4
             e(4, Items.DIAMOND, 4, 440),
